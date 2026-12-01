@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add a brief brand-gradient opening animation: official symbol pops in first, then the Wishr name; verified timing, clean exit, 390px fit, reduced-motion skip, and no replay during in-app navigation.
+
 - [x] Add contextual Giver and Receiver badges to wishers, supporters, offers, giveaway hosts/selected recipients, and profiles; both labels supported, four recognition tests pass and public desktop/mobile checks pass.
 - [ ] Verify badges on signed-in member activity (blocked: requester preview session could not be minted; requires signing in to the preview).
 
