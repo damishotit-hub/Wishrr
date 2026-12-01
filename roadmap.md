@@ -1,8 +1,8 @@
 # Roadmap
 
-- [ ] Allow wishers to choose a standard category or enter a custom category; display custom labels and group them under Other for filtering.
-- [ ] Add School fees, Medical, Urgent bills, and Work tools categories; save and display wish urgency tags; keep Explore category tabs working with the expanded list.
-- [ ] Polish the splash timing, scaling, and transitions for a sleeker natural entrance and exit.
+- [x] Allow wishers to choose a standard category or enter a custom category; custom labels display on cards/details and group under Other for filtering; verified end-to-end with a temporary wish then removed.
+- [x] Add School fees, Medical, Urgent bills, and Work tools categories; save and display Urgent/Soon/Flexible tags; Explore tabs verified with the expanded list.
+- [x] Polish splash timing, scaling, blur, and exit transition; verified logo-first sequencing, 390px fit, and reduced-motion skip.
 
 - [x] Add a brief brand-gradient opening animation: official symbol pops in first, then the Wishr name; verified timing, clean exit, 390px fit, reduced-motion skip, and no replay during in-app navigation.
 
