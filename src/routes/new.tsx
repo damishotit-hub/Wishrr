@@ -9,6 +9,7 @@ import { bankDetailsSchema } from "@/lib/bank-details";
 import { Button } from "@/components/ui/button";
 import { WishVideoInput } from "@/components/wishr/WishVideoInput";
 import { uploadWishVideo, type WishVideo } from "@/lib/wish-video";
+import { isWishUrgency, URGENCY_OPTIONS, type WishUrgency } from "@/lib/wish-taxonomy";
 
 export const Route = createFileRoute("/new")({
   head: () => ({
@@ -43,7 +44,9 @@ function NewWish() {
   const [title, setTitle] = useState("");
   const [summary, setSummary] = useState("");
   const [description, setDescription] = useState("");
-  const [category, setCategory] = useState("education");
+  const [category, setCategory] = useState("school_fees");
+  const [customCategory, setCustomCategory] = useState("");
+  const [urgency, setUrgency] = useState<WishUrgency>("flexible");
   const [goal, setGoal] = useState("");
   const [deadline, setDeadline] = useState("");
   const [anonymous, setAnonymous] = useState(false);
@@ -70,6 +73,8 @@ function NewWish() {
         if (typeof saved["summary"] === "string") setSummary(saved["summary"]);
         if (typeof saved["description"] === "string") setDescription(saved["description"]);
         if (typeof saved["category"] === "string") setCategory(saved["category"]);
+        if (typeof saved["customCategory"] === "string") setCustomCategory(saved["customCategory"]);
+        if (isWishUrgency(saved["urgency"])) setUrgency(saved["urgency"]);
         if (typeof saved["goal"] === "string") setGoal(saved["goal"]);
         if (typeof saved["deadline"] === "string") setDeadline(saved["deadline"]);
         if (typeof saved["anonymous"] === "boolean") setAnonymous(saved["anonymous"]);
@@ -83,11 +88,11 @@ function NewWish() {
     if (!draftKey || !draftReady) return;
     const timer = window.setTimeout(() => {
       try {
-        localStorage.setItem(draftKey, JSON.stringify({ title, summary, description, category, goal, deadline, anonymous, caption }));
+        localStorage.setItem(draftKey, JSON.stringify({ title, summary, description, category, customCategory, urgency, goal, deadline, anonymous, caption }));
       } catch { /* Browsers may disable local storage. */ }
     }, 450);
     return () => window.clearTimeout(timer);
-  }, [draftKey, draftReady, title, summary, description, category, goal, deadline, anonymous, caption]);
+  }, [draftKey, draftReady, title, summary, description, category, customCategory, urgency, goal, deadline, anonymous, caption]);
 
 
   if (loading) {
@@ -128,6 +133,7 @@ function NewWish() {
     const bank = bankDetailsSchema.safeParse({ bank_name: bankName, account_number: accountNumber, account_name: accountName });
     if (!bank.success) { setError(bank.error.issues[0]?.message ?? "Check your bank details."); return; }
     if (!title.trim() || !description.trim()) { setError("Add a title and your story."); return; }
+    if (category === "other" && !customCategory.trim()) { setError("Enter your custom category, or choose a standard category."); return; }
     setBusy(true);
     setError(null);
     let uploadedVideo: string | null = null;
@@ -164,6 +170,8 @@ function NewWish() {
           summary: summary.trim() || null,
           description: description.trim(),
           category,
+          custom_category: category === "other" ? customCategory.trim() : null,
+          urgency,
           goal_amount: goalValue,
           deadline: deadline || null,
           is_anonymous: anonymous,
@@ -331,7 +339,7 @@ function NewWish() {
               >
                 {(categories.data ?? []).map((c) => (
                   <option key={c.slug} value={c.slug}>
-                    {c.name}
+                    {c.slug === "other" ? "Other / custom" : c.name}
                   </option>
                 ))}
               </select>
@@ -349,6 +357,52 @@ function NewWish() {
               />
             </label>
           </div>
+
+          {category === "other" ? (
+            <label className="block reveal">
+              <span className="mb-1.5 block text-xs font-semibold text-mute">Your custom category</span>
+              <input
+                required
+                maxLength={50}
+                value={customCategory}
+                onChange={(e) => setCustomCategory(e.target.value)}
+                placeholder="For example, Rent support"
+                className={inputClass}
+              />
+            </label>
+          ) : null}
+
+          <fieldset>
+            <legend className="text-xs font-semibold text-mute">How soon do you need this?</legend>
+            <div className="mt-2 grid grid-cols-3 gap-2">
+              {URGENCY_OPTIONS.map((option) => {
+                const selected = urgency === option.value;
+                return (
+                  <label
+                    key={option.value}
+                    className={`cursor-pointer rounded-xl border px-2 py-3 text-center transition-all ${
+                      selected
+                        ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                        : "border-line bg-canvas text-ink hover:border-primary/30"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="urgency"
+                      value={option.value}
+                      checked={selected}
+                      onChange={() => setUrgency(option.value)}
+                      className="sr-only"
+                    />
+                    <span className="block text-xs font-bold">{option.label}</span>
+                    <span className={`mt-1 block text-[10px] leading-tight ${selected ? "text-primary-foreground/75" : "text-mute"}`}>
+                      {option.description}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
 
           <label className="block">
             <span className="mb-1.5 block text-xs font-semibold text-mute">

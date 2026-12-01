@@ -134,6 +134,20 @@
       "when": 1794043454136,
       "tag": "0018_wish_video_paired_metadata",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796141931045,
+      "tag": "0019_add_wish_urgency",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796142024479,
+      "tag": "0020_add_custom_wish_category",
+      "breakpoints": true
     }
   ]
 }

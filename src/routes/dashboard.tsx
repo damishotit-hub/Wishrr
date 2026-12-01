@@ -6,7 +6,8 @@ import { EmptyState } from "@/components/wishr/EmptyState";
 import { ProgressMeter } from "@/components/wishr/ProgressMeter";
 import { useAuth } from "@/lib/auth";
 import { myContributionsQuery, myWishesQuery, profileQuery } from "@/lib/queries";
-import { initials, naira, STATUS_LABELS, timeAgo } from "@/lib/format";
+import { initials, naira, STATUS_LABELS, timeAgo, wishCategoryLabel } from "@/lib/format";
+import { UrgencyBadge } from "@/components/wishr/UrgencyBadge";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { MyGiveaways } from "@/components/wishr/MyGiveaways";
@@ -175,6 +176,10 @@ function Dashboard() {
                   <span className="shrink-0 rounded-full bg-warm px-2.5 py-1 text-[11px] font-semibold">
                     {STATUS_LABELS[w.status] ?? w.status}
                   </span>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <span className="pill">{wishCategoryLabel(w)}</span>
+                  <UrgencyBadge urgency={w.urgency} />
                 </div>
                 <div className="mt-4">
                   <ProgressMeter

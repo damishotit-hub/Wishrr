@@ -421,11 +421,11 @@
 @keyframes brand-symbol-in {
   0% {
     opacity: 0;
-    transform: translateY(18px) scale(0.52) rotate(-10deg);
+    transform: translateY(12px) scale(0.72);
   }
-  62% {
+  68% {
     opacity: 1;
-    transform: translateY(-3px) scale(1.08) rotate(2deg);
+    transform: translateY(-1px) scale(1.025);
   }
   100% {
     opacity: 1;
@@ -436,13 +436,13 @@
 @keyframes brand-name-in {
   0% {
     opacity: 0;
-    filter: blur(9px);
-    transform: translateX(-22px) scale(0.94);
+    filter: blur(6px);
+    transform: translateX(-14px) scale(0.975);
   }
-  70% {
+  72% {
     opacity: 1;
     filter: blur(0);
-    transform: translateX(3px) scale(1.015);
+    transform: translateX(1px) scale(1.005);
   }
   100% {
     opacity: 1;
@@ -465,12 +465,12 @@
   overflow: hidden;
   background: var(--gradient-brand-intro);
   opacity: 1;
-  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1), transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .brand-intro--leaving {
   opacity: 0;
-  transform: scale(1.025);
+  transform: scale(0.99);
   pointer-events: none;
 }
 
@@ -480,7 +480,7 @@
   background:
     radial-gradient(circle at 30% 70%, color-mix(in oklch, var(--card) 22%, transparent), transparent 28%),
     radial-gradient(circle at 74% 24%, color-mix(in oklch, var(--brand-lime) 30%, transparent), transparent 25%);
-  animation: brand-ambient-drift 2.4s ease-in-out both alternate;
+  animation: brand-ambient-drift 2.8s ease-in-out both alternate;
 }
 
 .brand-intro__lockup {
@@ -502,12 +502,12 @@
 
 .brand-intro__symbol {
   width: var(--intro-logo-height);
-  animation: brand-symbol-in 0.76s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: brand-symbol-in 0.68s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .brand-intro__name {
   width: calc(var(--intro-logo-height) * 1.915);
-  animation: brand-name-in 0.72s 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: brand-name-in 0.62s 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .brand-intro__symbol img,

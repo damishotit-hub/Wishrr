@@ -79,10 +79,12 @@ function Explore() {
           </select>
         </div>
 
-        <div className="no-scrollbar -mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-1">
-          {[{ slug: "all", name: "All" }, ...(categories.data ?? [])].map((c) => (
+        <div className="no-scrollbar -mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-1" role="group" aria-label="Filter wishes by category">
+          {[{ slug: "all", name: "All wishes" }, ...(categories.data ?? [])].map((c) => (
             <button
               key={c.slug}
+              type="button"
+              aria-pressed={category === c.slug}
               onClick={() => setCategory(c.slug)}
               className={[
                 "press shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors",
@@ -91,7 +93,7 @@ function Explore() {
                   : "bg-card text-mute border border-line",
               ].join(" ")}
             >
-              {c.name}
+              {c.slug === "other" ? "Other & custom" : c.name}
             </button>
           ))}
         </div>

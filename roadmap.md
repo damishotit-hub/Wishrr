@@ -1,5 +1,9 @@
 # Roadmap
 
+- [ ] Allow wishers to choose a standard category or enter a custom category; display custom labels and group them under Other for filtering.
+- [ ] Add School fees, Medical, Urgent bills, and Work tools categories; save and display wish urgency tags; keep Explore category tabs working with the expanded list.
+- [ ] Polish the splash timing, scaling, and transitions for a sleeker natural entrance and exit.
+
 - [x] Add a brief brand-gradient opening animation: official symbol pops in first, then the Wishr name; verified timing, clean exit, 390px fit, reduced-motion skip, and no replay during in-app navigation.
 
 - [x] Add contextual Giver and Receiver badges to wishers, supporters, offers, giveaway hosts/selected recipients, and profiles; both labels supported, four recognition tests pass and public desktop/mobile checks pass.

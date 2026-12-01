@@ -720,6 +720,7 @@ export type Database = {
           category: string
           created_at: string
           creator_display_name: string
+          custom_category: string | null
           deadline: string | null
           description: string
           goal_amount: number
@@ -731,6 +732,7 @@ export type Database = {
           summary: string | null
           title: string
           updated_at: string
+          urgency: string
           user_id: string | null
           verification_status: Database["public"]["Enums"]["verification_status"]
           video_duration_seconds: number | null
@@ -744,6 +746,7 @@ export type Database = {
           category: string
           created_at?: string
           creator_display_name?: string
+          custom_category?: string | null
           deadline?: string | null
           description: string
           goal_amount: number
@@ -755,6 +758,7 @@ export type Database = {
           summary?: string | null
           title: string
           updated_at?: string
+          urgency?: string
           user_id?: string | null
           verification_status?: Database["public"]["Enums"]["verification_status"]
           video_duration_seconds?: number | null
@@ -767,6 +771,7 @@ export type Database = {
           category?: string
           created_at?: string
           creator_display_name?: string
+          custom_category?: string | null
           deadline?: string | null
           description?: string
           goal_amount?: number
@@ -778,6 +783,7 @@ export type Database = {
           summary?: string | null
           title?: string
           updated_at?: string
+          urgency?: string
           user_id?: string | null
           verification_status?: Database["public"]["Enums"]["verification_status"]
           video_duration_seconds?: number | null

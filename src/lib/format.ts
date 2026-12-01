@@ -44,6 +44,10 @@ export function initials(name: string | null | undefined): string {
 }
 
 export const CATEGORY_LABELS: Record<string, string> = {
+  school_fees: "School fees",
+  medical: "Medical",
+  urgent_bills: "Urgent bills",
+  work_tools: "Work tools",
   education: "Education",
   family: "Family",
   emergency: "Emergency",
@@ -53,6 +57,11 @@ export const CATEGORY_LABELS: Record<string, string> = {
   creative: "Creative",
   other: "Other",
 };
+
+export function wishCategoryLabel(wish: { category: string; custom_category?: string | null }): string {
+  if (wish.category === "other" && wish.custom_category?.trim()) return wish.custom_category.trim();
+  return CATEGORY_LABELS[wish.category] ?? wish.category.replaceAll("_", " ");
+}
 
 export const STATUS_LABELS: Record<string, string> = {
   draft: "Draft",

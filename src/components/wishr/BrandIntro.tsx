@@ -11,8 +11,8 @@ export function BrandIntro({ children }: { children: ReactNode }) {
       return;
     }
 
-    const exitTimer = window.setTimeout(() => setLeaving(true), 1800);
-    const finishTimer = window.setTimeout(() => setVisible(false), 2350);
+    const exitTimer = window.setTimeout(() => setLeaving(true), 1650);
+    const finishTimer = window.setTimeout(() => setVisible(false), 2150);
 
     return () => {
       window.clearTimeout(exitTimer);

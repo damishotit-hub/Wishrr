@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { CATEGORY_LABELS, daysLeft, initials, naira, timeAgo } from "@/lib/format";
+import { daysLeft, initials, naira, timeAgo, wishCategoryLabel } from "@/lib/format";
 import { ProgressMeter } from "./ProgressMeter";
 import { WishVideoPlayer } from "./WishVideoPlayer";
 import { MemberBadge } from "./MemberBadge";
+import { UrgencyBadge } from "./UrgencyBadge";
 import type { Wish } from "@/lib/queries";
 
 export function WishCard({ wish, index = 0 }: { wish: Wish; index?: number }) {
@@ -37,7 +38,10 @@ export function WishCard({ wish, index = 0 }: { wish: Wish; index?: number }) {
 
       <div className="p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="pill">{CATEGORY_LABELS[wish.category] ?? wish.category}</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="pill">{wishCategoryLabel(wish)}</span>
+          <UrgencyBadge urgency={wish.urgency} />
+        </div>
         <span className="flex min-w-0 items-center gap-1 text-[11px] font-medium text-mute">
           {wish.is_anonymous ? (
             <span className="size-4 rounded-full bg-primary" />

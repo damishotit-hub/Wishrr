@@ -15,9 +15,10 @@ import { MessageButton } from "@/components/wishr/MessageButton";
 import { WishVideoPlayer } from "@/components/wishr/WishVideoPlayer";
 import { WishVideoSettings } from "@/components/wishr/WishVideoSettings";
 import { MemberBadge } from "@/components/wishr/MemberBadge";
+import { UrgencyBadge } from "@/components/wishr/UrgencyBadge";
 import { useAuth } from "@/lib/auth";
 import { wishQuery, wishContributionsQuery, wishUpdatesQuery } from "@/lib/queries";
-import { CATEGORY_LABELS, daysLeft, initials, naira, STATUS_LABELS, timeAgo } from "@/lib/format";
+import { daysLeft, initials, naira, STATUS_LABELS, timeAgo, wishCategoryLabel } from "@/lib/format";
 
 export const Route = createFileRoute("/wish/$id")({
   head: () => ({
@@ -100,7 +101,8 @@ function WishDetail() {
           </Link>
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="pill">{CATEGORY_LABELS[w.category] ?? w.category}</span>
+            <span className="pill">{wishCategoryLabel(w)}</span>
+            <UrgencyBadge urgency={w.urgency} />
             <span className="pill-outline">{STATUS_LABELS[w.status] ?? w.status}</span>
             {left ? <span className="text-[11px] font-medium text-mute">{left}</span> : null}
           </div>

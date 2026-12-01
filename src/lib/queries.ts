@@ -132,7 +132,7 @@ export function publicWishesQuery(filters: ExploreFilters = {}) {
       }
       if (filters.search?.trim()) {
         const term = `%${filters.search.trim()}%`;
-        query = query.or(`title.ilike.${term},summary.ilike.${term},description.ilike.${term}`);
+        query = query.or(`title.ilike.${term},summary.ilike.${term},description.ilike.${term},custom_category.ilike.${term}`);
       }
 
       const { data, error } = await query.limit(60);
