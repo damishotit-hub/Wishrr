@@ -26,6 +26,7 @@ export type Database = {
           target_type: string
           wish_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details?: string | null
@@ -78,6 +79,7 @@ export type Database = {
           transaction_reference: string | null
           wish_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           contributor_display_name?: string | null
@@ -120,6 +122,7 @@ export type Database = {
           user_a: string
           user_b: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -144,6 +147,7 @@ export type Database = {
           last_seen_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           device_hash: string
           first_seen_at?: string
@@ -169,6 +173,7 @@ export type Database = {
           read_at: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           conversation_id: string
@@ -205,6 +210,7 @@ export type Database = {
           status: Database["public"]["Enums"]["giveaway_entry_status"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entrant_display_name?: string
@@ -241,6 +247,7 @@ export type Database = {
           recipient_id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -273,6 +280,7 @@ export type Database = {
           status: Database["public"]["Enums"]["giveaway_recipient_status"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           giveaway_id: string
@@ -319,6 +327,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -373,6 +382,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -409,6 +419,7 @@ export type Database = {
           username: string | null
           username_confirmed: boolean
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -451,6 +462,7 @@ export type Database = {
           status: Database["public"]["Enums"]["report_status"]
           wish_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details?: string | null
@@ -486,6 +498,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -510,6 +523,7 @@ export type Database = {
           updated_at: string
           wish_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -547,6 +561,7 @@ export type Database = {
           updated_at: string
           wish_id: string
         }
+        ComputedFields: never
         Insert: {
           account_name: string
           account_number: string
@@ -579,6 +594,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           name: string
           slug: string
@@ -599,6 +615,7 @@ export type Database = {
           offer_id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -633,6 +650,7 @@ export type Database = {
           status: string
           wish_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -669,6 +687,7 @@ export type Database = {
           id: string
           wish_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           body: string
@@ -717,6 +736,7 @@ export type Database = {
           video_duration_seconds: number | null
           video_path: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_raised?: number
           audio_duration_seconds?: number | null
@@ -800,7 +820,7 @@ export type Database = {
         Returns: boolean
       }
       admin_shared_devices: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           device_hash: string
@@ -812,7 +832,7 @@ export type Database = {
         }[]
       }
       admin_team: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           display_name: string
           email: string
@@ -841,7 +861,7 @@ export type Database = {
           wish_updated_at: string
         }[]
       }
-      get_member_count: { Args: never; Returns: number }
+      get_member_count: { Args: Record<PropertyKey, never>; Returns: number }
       get_public_profile: {
         Args: { _username: string }
         Returns: {
@@ -891,7 +911,7 @@ export type Database = {
         Returns: boolean
       }
       my_conversations: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           id: string
           last_body: string
