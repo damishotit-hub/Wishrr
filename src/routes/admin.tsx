@@ -9,6 +9,10 @@ import { myRolesQuery } from "@/lib/queries";
 import { naira, timeAgo, STATUS_LABELS } from "@/lib/format";
 import { SharedDeviceReview } from "@/components/wishr/SharedDeviceReview";
 import { Button } from "@/components/ui/button";
+import { Star, BadgeCheck } from "lucide-react";
+import { FeaturedBadge } from "@/components/wishr/FeaturedBadge";
+import { UrgencyBadge } from "@/components/wishr/UrgencyBadge";
+import { VerifiedBadge } from "@/components/wishr/VerifiedBadge";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -180,22 +184,33 @@ function ModActions({ kind, id }: { kind: "wish" | "giveaway"; id: string }) {
 }
 
 function Wishes() {
+  const qc = useQueryClient();
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const wishes = useQuery({
     queryKey: ["admin", "wishes"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("wishes").select("id,title,status,creator_display_name,goal_amount,amount_raised,created_at").order("created_at", { ascending: false }).limit(100);
+      const { data, error } = await supabase.from("wishes").select("id,title,status,creator_display_name,goal_amount,amount_raised,created_at,is_featured,urgency").order("created_at", { ascending: false }).limit(100);
       if (error) throw error;
       return data ?? [];
     },
   });
+  async function feature(id: string, value: boolean) {
+    setBusy(id); setError(null);
+    const { error } = await supabase.rpc("admin_set_wish_featured", { _wish_id: id, _featured: value });
+    if (error) setError(error.message);
+    await qc.invalidateQueries();
+    setBusy(null);
+  }
   if (!wishes.data?.length) return <p className="text-sm text-mute">{wishes.isPending ? "Loading..." : "No wishes yet."}</p>;
   return (
     <ul className="space-y-3">
+      {error ? <li role="alert" className="text-sm text-destructive">{error}</li> : null}
       {wishes.data.map((w) => (
         <li key={w.id} className="card-frame p-4">
           <Link to="/wish/$id" params={{ id: w.id }} className="text-sm font-semibold underline">{w.title}</Link>
           <p className="mt-1 text-[11px] text-mute">{w.creator_display_name} · {STATUS_LABELS[w.status] ?? w.status} · {naira(w.amount_raised)} of {naira(w.goal_amount)} · {timeAgo(w.created_at)}</p>
-          <div className="mt-2 flex flex-wrap gap-2"><ModActions kind="wish" id={w.id} /></div>
+          <div className="mt-2 flex flex-wrap items-center gap-2"><FeaturedBadge featured={w.is_featured} /><UrgencyBadge urgency={w.urgency} /><Button size="sm" variant="outline" disabled={busy !== null} onClick={() => void feature(w.id,!w.is_featured)}><Star className="size-3.5" />{w.is_featured ? "Remove featured" : "Feature wish"}</Button><ModActions kind="wish" id={w.id} /></div>
         </li>
       ))}
     </ul>
@@ -226,24 +241,37 @@ function Giveaways() {
 }
 
 function Users() {
+  const qc = useQueryClient();
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const users = useQuery({
     queryKey: ["admin", "users"],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc("admin_recent_users", { _limit: 100 });
+      const { data, error } = await supabase.rpc("admin_review_members", { _limit: 100 });
       if (error) throw error;
       return data ?? [];
     },
   });
+  async function verify(id: string, value: boolean) {
+    if (!window.confirm(value ? "Confirm you have reviewed this member before granting a verified badge." : "Remove this member's verified badge?")) return;
+    setBusy(id); setError(null);
+    const { error } = await supabase.rpc("admin_set_member_verified", { _user_id: id, _verified: value });
+    if (error) setError(error.message);
+    await qc.invalidateQueries();
+    setBusy(null);
+  }
   if (!users.data?.length) return <p className="text-sm text-mute">{users.isPending ? "Loading..." : "No members yet."}</p>;
   return (
     <div>
-      <p className="mb-3 text-sm text-mute">Roles are managed in the Team tab.</p>
+      <p className="mb-3 text-sm text-mute">Newest registrations first. Verify only members you have reviewed. Roles are managed in the Team tab.</p>
+      {error ? <p role="alert" className="mb-3 text-sm text-destructive">{error}</p> : null}
       <ul className="divide-y-2 divide-ink card-frame">
         {users.data.map((u) => (
           <li key={u.id} className="p-4">
-            <p className="truncate text-sm font-semibold">{u.display_name ?? "Unnamed"}{u.username ? <span className="ml-2 font-normal text-primary">@{u.username}</span> : null}</p>
+            <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">{u.display_name ?? "Unnamed"}{u.username ? <span className="font-normal text-primary">@{u.username}</span> : null}<VerifiedBadge verified={u.is_verified} /></p>
             <p className="truncate text-xs text-mute">{u.email}{u.location ? ` · ${u.location}` : ""}</p>
             <p className="text-[11px] text-mute">Joined {timeAgo(u.created_at)}{u.last_sign_in_at ? ` · Last sign-in ${timeAgo(u.last_sign_in_at)}` : ""}</p>
+            <Button size="sm" variant="outline" className="mt-2" disabled={busy !== null || (!u.email_confirmed && !u.is_verified)} onClick={() => void verify(u.id,!u.is_verified)}><BadgeCheck className="size-3.5" />{u.is_verified ? "Remove verification" : u.email_confirmed ? "Verify member" : "Email confirmation pending"}</Button>
           </li>
         ))}
       </ul>

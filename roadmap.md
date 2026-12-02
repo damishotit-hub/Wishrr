@@ -1,5 +1,11 @@
 # Roadmap
 
+- [ ] Add email alerts for support/fulfillment, direct messages, giveaway selection, and admin signups (blocked: no owned sender domain configured; do not scaffold or promise sending before setup).
+- [ ] Add admin-controlled featured wishes and urgency-aware Explore priority.
+- [ ] Record new registrations and notify admins in the existing notification center.
+- [ ] Add optional Support Wishr prompt after full-wish transfer reports using the approved Opay destination; keep platform tips separate from wish funding.
+- [ ] Add admin-vetted member checkmarks on profiles and wish cards, with protected verification changes.
+
 - [x] Allow wishers to choose a standard category or enter a custom category; custom labels display on cards/details and group under Other for filtering; verified end-to-end with a temporary wish then removed.
 - [x] Add School fees, Medical, Urgent bills, and Work tools categories; save and display Urgent/Soon/Flexible tags; Explore tabs verified with the expanded list.
 - [x] Polish splash timing, scaling, blur, and exit transition; verified logo-first sequencing, 390px fit, and reduced-motion skip.

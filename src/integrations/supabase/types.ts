@@ -728,6 +728,7 @@ export type Database = {
           image_caption: string | null
           image_url: string | null
           is_anonymous: boolean
+          is_featured: boolean
           status: Database["public"]["Enums"]["wish_status"]
           summary: string | null
           title: string
@@ -754,6 +755,7 @@ export type Database = {
           image_caption?: string | null
           image_url?: string | null
           is_anonymous?: boolean
+          is_featured?: boolean
           status?: Database["public"]["Enums"]["wish_status"]
           summary?: string | null
           title: string
@@ -779,6 +781,7 @@ export type Database = {
           image_caption?: string | null
           image_url?: string | null
           is_anonymous?: boolean
+          is_featured?: boolean
           status?: Database["public"]["Enums"]["wish_status"]
           summary?: string | null
           title?: string
@@ -817,12 +820,34 @@ export type Database = {
           username: string
         }[]
       }
+      admin_review_members: {
+        Args: { _limit?: number }
+        Returns: {
+          created_at: string
+          display_name: string
+          email: string
+          email_confirmed: boolean
+          id: string
+          is_verified: boolean
+          last_sign_in_at: string
+          location: string
+          username: string
+        }[]
+      }
+      admin_set_member_verified: {
+        Args: { _user_id: string; _verified: boolean }
+        Returns: boolean
+      }
       admin_set_role: {
         Args: {
           _grant: boolean
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      admin_set_wish_featured: {
+        Args: { _featured: boolean; _wish_id: string }
         Returns: boolean
       }
       admin_shared_devices: {
@@ -879,6 +904,12 @@ export type Database = {
           is_verified: boolean
           location: string
           username: string
+        }[]
+      }
+      get_verified_members: {
+        Args: { _ids: string[] }
+        Returns: {
+          user_id: string
         }[]
       }
       get_wish_bank_details: {

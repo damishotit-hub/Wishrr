@@ -4,6 +4,8 @@ import { ProgressMeter } from "./ProgressMeter";
 import { WishVideoPlayer } from "./WishVideoPlayer";
 import { MemberBadge } from "./MemberBadge";
 import { UrgencyBadge } from "./UrgencyBadge";
+import { FeaturedBadge } from "./FeaturedBadge";
+import { VerifiedBadge } from "./VerifiedBadge";
 import type { Wish } from "@/lib/queries";
 
 export function WishCard({ wish, index = 0 }: { wish: Wish; index?: number }) {
@@ -41,6 +43,7 @@ export function WishCard({ wish, index = 0 }: { wish: Wish; index?: number }) {
         <div className="flex flex-wrap items-center gap-2">
           <span className="pill">{wishCategoryLabel(wish)}</span>
           <UrgencyBadge urgency={wish.urgency} />
+          <FeaturedBadge featured={wish.is_featured} />
         </div>
         <span className="flex min-w-0 items-center gap-1 text-[11px] font-medium text-mute">
           {wish.is_anonymous ? (
@@ -54,6 +57,7 @@ export function WishCard({ wish, index = 0 }: { wish: Wish; index?: number }) {
             {wish.is_anonymous ? "Anonymous" : wish.creator_display_name}
           </span>
           <MemberBadge kind="receiver" />
+          {!wish.is_anonymous ? <VerifiedBadge verified={wish.wisher_is_verified} /> : null}
         </span>
       </div>
 

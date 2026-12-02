@@ -25,3 +25,6 @@
 - Signup browser hashes are captured best-effort via the auth signup trigger (email) and first authenticated session (OAuth/legacy accounts), immutable per account and readable only through an admin-checked review RPC; matching signals never gate signup and raw browser settings are not persisted.
 - Notification feeds use owner-scoped queries and unique cleanup-managed Realtime subscriptions; unread totals are counted separately from the bounded feed, and only validated internal wish, chat, or giveaway links may be followed.
 - Member recognition uses a shared contextual badge; profile labels derive only from wishes/giveaways already visible to the viewer, never private financial activity or access roles.
+- Featured flags and member verification are guarded against direct client writes; admin-checked RPCs manage them, and verification is batched with wish reads to avoid per-card requests.
+- New profile inserts create admin signup alerts in the existing notification feed; the exact internal admin-review link is allowed, while the admin screen and its RPCs still enforce roles.
+- Optional platform tips use a separate bank-transfer dialog after a full-remaining wish report; tips never create wish contributions or imply confirmed payment.

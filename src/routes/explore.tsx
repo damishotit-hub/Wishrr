@@ -29,6 +29,7 @@ export const Route = createFileRoute("/explore")({
 });
 
 const SORTS: { value: NonNullable<ExploreFilters["sort"]>; label: string }[] = [
+  { value: "priority", label: "Featured & urgent" },
   { value: "recent", label: "Newest" },
   { value: "almost", label: "Almost there" },
   { value: "supported", label: "Most supported" },
@@ -38,7 +39,7 @@ function Explore() {
   const { user, loading } = useAuth();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
-  const [sort, setSort] = useState<NonNullable<ExploreFilters["sort"]>>("recent");
+  const [sort, setSort] = useState<NonNullable<ExploreFilters["sort"]>>("priority");
 
   const categories = useQuery(categoriesQuery);
   const wishes = useQuery({ ...publicWishesQuery({ search, category, sort }), enabled: !!user });

@@ -1,4 +1,5 @@
 export function notificationTarget(link: string | null) {
+  if (link === "/admin") return { to: "/admin", params: {}, kind: "signup" } as const;
   const match = link?.match(/^\/(wish|messages|giveaways)\/([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/i);
   if (!match?.[2]) return null;
   const id = match[2];

@@ -16,6 +16,8 @@ import { WishVideoPlayer } from "@/components/wishr/WishVideoPlayer";
 import { WishVideoSettings } from "@/components/wishr/WishVideoSettings";
 import { MemberBadge } from "@/components/wishr/MemberBadge";
 import { UrgencyBadge } from "@/components/wishr/UrgencyBadge";
+import { FeaturedBadge } from "@/components/wishr/FeaturedBadge";
+import { VerifiedBadge } from "@/components/wishr/VerifiedBadge";
 import { useAuth } from "@/lib/auth";
 import { wishQuery, wishContributionsQuery, wishUpdatesQuery } from "@/lib/queries";
 import { daysLeft, initials, naira, STATUS_LABELS, timeAgo, wishCategoryLabel } from "@/lib/format";
@@ -103,6 +105,7 @@ function WishDetail() {
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <span className="pill">{wishCategoryLabel(w)}</span>
             <UrgencyBadge urgency={w.urgency} />
+            <FeaturedBadge featured={w.is_featured} />
             <span className="pill-outline">{STATUS_LABELS[w.status] ?? w.status}</span>
             {left ? <span className="text-[11px] font-medium text-mute">{left}</span> : null}
           </div>
@@ -115,6 +118,7 @@ function WishDetail() {
             </span>
             <span>{w.is_anonymous ? "Anonymous wisher" : w.creator_display_name}</span>
             <MemberBadge kind="receiver" />
+            {!w.is_anonymous ? <VerifiedBadge verified={w.wisher_is_verified} /> : null}
             <span aria-hidden>·</span>
             <span>{timeAgo(w.created_at)}</span>
           </div>

@@ -8,6 +8,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { naira } from "@/lib/format";
 import type { Wish } from "@/lib/queries";
+import { shouldOfferPlatformTip } from "@/lib/platform-support";
+import { SupportWishrDialog } from "./SupportWishrDialog";
 
 const PRESETS = [1000, 2500, 5000, 10000];
 const amountSchema = z.number().int().min(500).max(100000000);
@@ -25,6 +27,7 @@ export function ContributeForm({ wish }: { wish: Wish }) {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
+  const [tipOpen, setTipOpen] = useState(false);
 
   if (user && wish.user_id === user.id) {
     return <div className="card-frame p-5"><h3 className="font-display text-lg">This is your wish</h3><p className="mt-2 text-sm text-mute">You can't contribute to your own wish. Share it so others can help.</p><Link to="/dashboard" className="mt-4 inline-block text-sm font-semibold text-primary">Manage in profile</Link></div>;
@@ -33,7 +36,7 @@ export function ContributeForm({ wish }: { wish: Wish }) {
     return <div className="card-frame p-5"><h3 className="font-display text-lg">Make This Wish Happen</h3><p className="mt-2 text-sm text-mute">Sign in to see the transfer details and help fulfil this wish.</p><Link to="/auth" className="mt-4 inline-block press rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground">Sign in to give</Link></div>;
   }
   if (done) {
-    return <div className="card-frame p-5" role="status"><h3 className="font-display text-lg">Payment reported</h3><p className="mt-2 text-sm text-mute">The wisher has been notified. Your {naira(Number(amount))} will count toward the wish only after they confirm it arrived.</p><Button onClick={() => { setDone(false); setBank(null); }} variant="outline" className="mt-4 border border-line">Done</Button></div>;
+    return <><div className="card-frame p-5" role="status"><h3 className="font-display text-lg">Payment reported</h3><p className="mt-2 text-sm text-mute">The wisher has been notified. Your {naira(Number(amount))} will count toward the wish only after they confirm it arrived.</p><Button onClick={() => { setDone(false); setBank(null); }} variant="outline" className="mt-4 border border-line">Done</Button></div><SupportWishrDialog open={tipOpen} onOpenChange={setTipOpen} /></>;
   }
 
   async function openTransfer(value: string) {
@@ -64,6 +67,8 @@ export function ContributeForm({ wish }: { wish: Wish }) {
       if (insertError) throw insertError;
       await queryClient.invalidateQueries({ queryKey: ["my-contributions"] });
       setDone(true);
+      setBank(null);
+      setTipOpen(shouldOfferPlatformTip(parsed.data, remaining));
     } catch (err) { setError(err instanceof Error ? err.message : "Could not report the transfer."); }
     finally { setBusy(false); }
   }

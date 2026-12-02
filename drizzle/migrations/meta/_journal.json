@@ -148,6 +148,13 @@
       "when": 1796142024479,
       "tag": "0020_add_custom_wish_category",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796172526390,
+      "tag": "0021_featured_wishes_vetted_members_signup_alerts",
+      "breakpoints": true
     }
   ]
 }

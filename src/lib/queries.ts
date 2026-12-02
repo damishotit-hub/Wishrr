@@ -1,8 +1,10 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import { compareWishPriority } from "./wish-priority";
 
-export type Wish = Database["public"]["Tables"]["wishes"]["Row"];
+type WishRow = Database["public"]["Tables"]["wishes"]["Row"];
+export type Wish = WishRow & { wisher_is_verified?: boolean };
 export type Contribution = Database["public"]["Tables"]["contributions"]["Row"];
 export type WishUpdate = Database["public"]["Tables"]["wish_updates"]["Row"];
 export type Profile = Database["public"]["Tables"]["profiles"]["Row"];
@@ -10,6 +12,15 @@ export type WishStatus = Database["public"]["Enums"]["wish_status"];
 export type Giveaway = Database["public"]["Tables"]["giveaways"]["Row"];
 export type PublicProfile = Database["public"]["Functions"]["get_public_profile"]["Returns"][number];
 export type ActiveWisher = Database["public"]["Functions"]["get_active_wishers"]["Returns"][number];
+
+async function withMemberVerification(rows: WishRow[]): Promise<Wish[]> {
+  const ids = [...new Set(rows.filter((row) => !row.is_anonymous).map((row) => row.user_id))];
+  if (!ids.length) return rows;
+  const { data, error } = await supabase.rpc("get_verified_members", { _ids: ids });
+  if (error) throw error;
+  const verified = new Set((data ?? []).map((row) => row.user_id));
+  return rows.map((row) => ({ ...row, wisher_is_verified: !row.is_anonymous && verified.has(row.user_id) }));
+}
 
 export function memberSearchQuery(search: string) {
   return queryOptions({
@@ -51,7 +62,7 @@ export function profileWishesQuery(userId: string) {
     queryFn: async () => {
       const { data, error } = await supabase.from("wishes").select("*").eq("user_id", userId).eq("is_anonymous", false).in("status", ["active", "partially_funded", "fulfilled"]).order("updated_at", { ascending: false });
       if (error) throw error;
-      return data ?? [];
+      return withMemberVerification(data ?? []);
     },
   });
 }
@@ -102,7 +113,7 @@ export function publicGiveawaysQuery(filters: GiveawayFilters = {}) {
 export type ExploreFilters = {
   search?: string;
   category?: string;
-  sort?: "recent" | "almost" | "supported";
+  sort?: "priority" | "recent" | "almost" | "supported";
 };
 
 export const categoriesQuery = queryOptions({
@@ -135,12 +146,19 @@ export function publicWishesQuery(filters: ExploreFilters = {}) {
         query = query.or(`title.ilike.${term},summary.ilike.${term},description.ilike.${term},custom_category.ilike.${term}`);
       }
 
-      const { data, error } = await query.limit(60);
+      if (filters.sort === "priority") {
+        query = query.order("is_featured", { ascending: false }).order("urgency", { ascending: false });
+      } else if (filters.sort === "supported") {
+        query = query.order("amount_raised", { ascending: false });
+      }
+      const { data, error } = await query.order("created_at", { ascending: false }).limit(60);
       if (error) throw error;
 
       const rows = data ?? [];
       const sorted = [...rows];
-      if (filters.sort === "almost") {
+      if (filters.sort === "priority") {
+        sorted.sort(compareWishPriority);
+      } else if (filters.sort === "almost") {
         sorted.sort(
           (a, b) =>
             Number(b.amount_raised) / Number(b.goal_amount) -
@@ -151,7 +169,7 @@ export function publicWishesQuery(filters: ExploreFilters = {}) {
       } else {
         sorted.sort((a, b) => b.created_at.localeCompare(a.created_at));
       }
-      return sorted;
+      return withMemberVerification(sorted);
     },
   });
 }
@@ -162,7 +180,9 @@ export function wishQuery(id: string) {
     queryFn: async () => {
       const { data, error } = await supabase.from("wishes").select("*").eq("id", id).maybeSingle();
       if (error) throw error;
-      return data;
+      if (!data) return null;
+      const rows = await withMemberVerification([data]);
+      return rows[0] ?? null;
     },
   });
 }
