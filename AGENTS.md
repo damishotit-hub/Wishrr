@@ -28,3 +28,4 @@
 - Featured flags and member verification are guarded against direct client writes; admin-checked RPCs manage them, and verification is batched with wish reads to avoid per-card requests.
 - New profile inserts create admin signup alerts in the existing notification feed; the exact internal admin-review link is allowed, while the admin screen and its RPCs still enforce roles.
 - Optional platform tips use a separate bank-transfer dialog after a full-remaining wish report; tips never create wish contributions or imply confirmed payment.
+- Seasonal decoration is a noninteractive, theme-token SVG layer hydrated in December only, so it never changes layout, blocks controls, or persists Christmas styling year-round.

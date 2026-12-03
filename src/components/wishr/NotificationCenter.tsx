@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Bell, CheckCheck, Gift, HeartHandshake, LoaderCircle, MessageCircle } from "lucide-react";
+import { Bell, CheckCheck, Gift, HeartHandshake, LoaderCircle, MessageCircle, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useAuth } from "@/lib/auth";
@@ -33,7 +33,7 @@ export function NotificationCenter() {
             <ul className="divide-y divide-line">
               {feed.data.map((item) => {
                 const target = notificationTarget(item.link);
-                const Icon = target?.kind === "message" ? MessageCircle : target?.kind === "giveaway" ? Gift : HeartHandshake;
+                const Icon = target?.kind === "message" ? MessageCircle : target?.kind === "giveaway" ? Gift : target?.kind === "signup" ? UserPlus : HeartHandshake;
                 const content = <><span className="grid size-8 shrink-0 place-items-center rounded-full bg-muted text-ink"><Icon className="size-4" /></span><span className="min-w-0 flex-1"><span className="block break-words text-sm font-semibold leading-5">{item.title}</span>{item.body ? <span className="mt-1 block break-words text-xs leading-5 text-mute">{item.body}</span> : null}<span className="mt-2 block text-[10px] text-mute">{timeAgo(item.created_at)}</span></span>{!item.is_read ? <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" aria-label="Unread" /> : null}</>;
                 const className = `flex w-full items-start gap-3 px-4 py-4 text-left transition hover:bg-muted/70 ${item.is_read ? "bg-card" : "bg-secondary/40"}`;
                 return <li key={item.id}>{target ? <Link to={target.to} params={target.params} className={className} onClick={() => { if (!item.is_read) markRead.mutate(item.id); setOpen(false); }}>{content}</Link> : <Button variant="ghost" className={`${className} h-auto whitespace-normal rounded-none`} onClick={() => markRead.mutate(item.id)}>{content}</Button>}</li>;

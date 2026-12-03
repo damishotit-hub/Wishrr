@@ -14,12 +14,12 @@ export type PublicProfile = Database["public"]["Functions"]["get_public_profile"
 export type ActiveWisher = Database["public"]["Functions"]["get_active_wishers"]["Returns"][number];
 
 async function withMemberVerification(rows: WishRow[]): Promise<Wish[]> {
-  const ids = [...new Set(rows.filter((row) => !row.is_anonymous).map((row) => row.user_id))];
+  const ids = [...new Set(rows.filter((row) => !row.is_anonymous).map((row) => row.user_id).filter((id): id is string => typeof id === "string"))];
   if (!ids.length) return rows;
   const { data, error } = await supabase.rpc("get_verified_members", { _ids: ids });
   if (error) throw error;
   const verified = new Set((data ?? []).map((row) => row.user_id));
-  return rows.map((row) => ({ ...row, wisher_is_verified: !row.is_anonymous && verified.has(row.user_id) }));
+  return rows.map((row) => ({ ...row, wisher_is_verified: !row.is_anonymous && row.user_id !== null && verified.has(row.user_id) }));
 }
 
 export function memberSearchQuery(search: string) {

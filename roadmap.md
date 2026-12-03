@@ -1,10 +1,12 @@
 # Roadmap
 
+- [x] Add subtle December-only Christmas gifts, ornaments, and pine background artwork; verified at 320/390px and desktop without blocking controls or changing the logo.
+
 - [ ] Add email alerts for support/fulfillment, direct messages, giveaway selection, and admin signups (blocked: no owned sender domain configured; do not scaffold or promise sending before setup).
-- [ ] Add admin-controlled featured wishes and urgency-aware Explore priority.
-- [ ] Record new registrations and notify admins in the existing notification center.
-- [ ] Add optional Support Wishr prompt after full-wish transfer reports using the approved Opay destination; keep platform tips separate from wish funding.
-- [ ] Add admin-vetted member checkmarks on profiles and wish cards, with protected verification changes.
+- [x] Add admin-controlled featured wishes and urgency-aware Explore priority; admin toggle persisted and non-admin changes rejected.
+- [x] Record new registrations and notify admins in the existing notification center; real test signup produced an admin alert, then test alerts removed.
+- [x] Add optional Support Wishr prompt after full-wish transfer reports using the approved Opay destination; live dialog/copy verified, pending wish balance remained zero, and test wish/report removed.
+- [x] Add admin-vetted member checkmarks on profiles and wish cards, with protected verification changes; admin review and non-owner rendering verified.
 
 - [x] Allow wishers to choose a standard category or enter a custom category; custom labels display on cards/details and group under Other for filtering; verified end-to-end with a temporary wish then removed.
 - [x] Add School fees, Medical, Urgent bills, and Work tools categories; save and display Urgent/Soon/Flexible tags; Explore tabs verified with the expanded list.
@@ -13,7 +15,7 @@
 - [x] Add a brief brand-gradient opening animation: official symbol pops in first, then the Wishr name; verified timing, clean exit, 390px fit, reduced-motion skip, and no replay during in-app navigation.
 
 - [x] Add contextual Giver and Receiver badges to wishers, supporters, offers, giveaway hosts/selected recipients, and profiles; both labels supported, four recognition tests pass and public desktop/mobile checks pass.
-- [ ] Verify badges on signed-in member activity (blocked: requester preview session could not be minted; requires signing in to the preview).
+- [x] Verify badges on signed-in member activity using a temporary active wish and a non-owner giver.
 
 - [x] Replace wish audio with optional camera recording/video uploads capped at 60 seconds, private storage, owner editing, and playback; five tests pass, signed-in recording/upload/saved playback/reload/removal and 390px layout verified with a temporary private wish then removed. Physical iOS/Android camera recording remains unverified.
 

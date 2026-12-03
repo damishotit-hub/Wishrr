@@ -8,6 +8,7 @@ import { MemberSearch } from "./MemberSearch";
 import { CommunityPulse } from "@/lib/community";
 import { MessagesLink } from "./MessagesLink";
 import { NotificationCenter } from "./NotificationCenter";
+import { SeasonalBackground } from "./SeasonalBackground";
 import { Compass, Gift, House, MessageCircle, Plus, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -59,6 +60,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="wishr-shell min-h-screen font-body text-ink antialiased">
+      <SeasonalBackground />
       <header className="mx-auto w-full max-w-[430px] px-6 pt-7 md:max-w-5xl md:pt-10">
         <div className="flex items-center justify-between">
           <Logo />
