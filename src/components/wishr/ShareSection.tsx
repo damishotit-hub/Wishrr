@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Copy, Download, ImagePlus, LoaderCircle, MessageCircle, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { renderWishStory } from "@/lib/wish-story";
-import type { Wish } from "@/lib/queries";
+import { appreciationQuery, type Wish } from "@/lib/queries";
 
 export function ShareSection({ wish }: { wish: Wish }) {
+  const queryClient = useQueryClient();
   const site = typeof window !== "undefined" ? window.location.origin : "https://wishrr.lovable.app";
   const url = `${site}/wish/${wish.id}`;
   const [preview, setPreview] = useState<string | null>(null);
@@ -20,7 +22,10 @@ export function ShareSection({ wish }: { wish: Wish }) {
   async function generate() {
     setBusy(true); setNote(null);
     try {
-      const image = await renderWishStory(wish, url);
+      const appreciation = wish.status === "fulfilled"
+        ? await queryClient.ensureQueryData(appreciationQuery(wish.id)).catch(() => null)
+        : null;
+      const image = await renderWishStory(wish, url, appreciation?.body);
       setBlob(image); setPreview(URL.createObjectURL(image));
     } catch (error) {
       setNote(error instanceof Error ? error.message : "We couldn't create the card. Please try again.");

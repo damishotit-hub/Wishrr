@@ -439,6 +439,59 @@
   border-top: 1px solid var(--border-soft);
   border-bottom: 1px solid var(--border-soft);
 }
+.wish-card {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in oklch, var(--accent) 58%, transparent), transparent 32%),
+    var(--card);
+  border-color: color-mix(in oklch, var(--primary) 9%, var(--border));
+}
+.wish-card::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 24px;
+  width: 76px;
+  height: 3px;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(90deg, var(--accent), var(--season-gold));
+  pointer-events: none;
+}
+.wish-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 10px;
+  right: 12px;
+  width: 92px;
+  height: 72px;
+  opacity: .32;
+  background-image: radial-gradient(circle, color-mix(in oklch, var(--primary) 22%, transparent) 1px, transparent 1.5px);
+  background-size: 12px 12px;
+  pointer-events: none;
+}
+.wish-card__thanks {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  overflow: hidden;
+  padding: 15px;
+  border: 1px solid color-mix(in oklch, var(--primary) 8%, var(--border));
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, color-mix(in oklch, var(--warm) 76%, var(--card)), color-mix(in oklch, var(--accent) 46%, var(--card)));
+}
+.wish-card__quote {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--card) 82%, transparent);
+  color: var(--accent-foreground);
+}
 @keyframes brand-symbol-in {
   0% {
     opacity: 0;

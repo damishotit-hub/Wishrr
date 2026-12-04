@@ -4,7 +4,7 @@ import type { Database } from "@/integrations/supabase/types";
 import { compareWishPriority } from "./wish-priority";
 
 type WishRow = Database["public"]["Tables"]["wishes"]["Row"];
-export type Wish = WishRow & { wisher_is_verified?: boolean };
+export type Wish = WishRow & { wisher_is_verified?: boolean; thank_you_note?: string | null };
 export type Contribution = Database["public"]["Tables"]["contributions"]["Row"];
 export type WishUpdate = Database["public"]["Tables"]["wish_updates"]["Row"];
 export type Profile = Database["public"]["Tables"]["profiles"]["Row"];
@@ -20,6 +20,19 @@ async function withMemberVerification(rows: WishRow[]): Promise<Wish[]> {
   if (error) throw error;
   const verified = new Set((data ?? []).map((row) => row.user_id));
   return rows.map((row) => ({ ...row, wisher_is_verified: !row.is_anonymous && row.user_id !== null && verified.has(row.user_id) }));
+}
+
+async function withWishCardDetails(rows: WishRow[]): Promise<Wish[]> {
+  const wishes = await withMemberVerification(rows);
+  const grantedIds = rows.filter((row) => row.status === "fulfilled").map((row) => row.id);
+  if (!grantedIds.length) return wishes;
+  const { data, error } = await supabase
+    .from("wish_appreciations")
+    .select("wish_id, body")
+    .in("wish_id", grantedIds);
+  if (error) throw error;
+  const notes = new Map((data ?? []).map((note) => [note.wish_id, note.body]));
+  return wishes.map((wish) => ({ ...wish, thank_you_note: notes.get(wish.id) ?? null }));
 }
 
 export function memberSearchQuery(search: string) {
@@ -62,7 +75,7 @@ export function profileWishesQuery(userId: string) {
     queryFn: async () => {
       const { data, error } = await supabase.from("wishes").select("*").eq("user_id", userId).eq("is_anonymous", false).in("status", ["active", "partially_funded", "fulfilled"]).order("updated_at", { ascending: false });
       if (error) throw error;
-      return withMemberVerification(data ?? []);
+      return withWishCardDetails(data ?? []);
     },
   });
 }
@@ -169,7 +182,7 @@ export function publicWishesQuery(filters: ExploreFilters = {}) {
       } else {
         sorted.sort((a, b) => b.created_at.localeCompare(a.created_at));
       }
-      return withMemberVerification(sorted);
+      return withWishCardDetails(sorted);
     },
   });
 }
@@ -181,7 +194,7 @@ export function wishQuery(id: string) {
       const { data, error } = await supabase.from("wishes").select("*").eq("id", id).maybeSingle();
       if (error) throw error;
       if (!data) return null;
-      const rows = await withMemberVerification([data]);
+      const rows = await withWishCardDetails([data]);
       return rows[0] ?? null;
     },
   });

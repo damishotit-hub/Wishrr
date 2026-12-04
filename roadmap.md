@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Make wish cards more decorative and surface the wisher's thank-you note on granted cards and downloadable story artwork; verified signed-in on desktop/mobile with a temporary granted wish, PNG download checked, and test data removed.
+
 - [x] Make Christmas gifting artwork more visible, especially on phones; larger, stronger token-colored artwork checked at 320/390px and desktop.
 - [x] Offer optional platform support only after scrolling and site activity, with a dismissible invitation and the existing approved bank details; signed-in gates, bank copying, Not now and session dismissal verified at 320/390px and desktop, six tests pass.
 

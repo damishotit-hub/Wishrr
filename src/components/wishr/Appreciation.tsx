@@ -24,6 +24,8 @@ export function Appreciation({ wish }: { wish: Wish }) {
     setBusy(false); setConfirmGrant(false);
     if (e) return setError(e.message);
     await qc.invalidateQueries({ queryKey: ["wish", wish.id] });
+    await qc.invalidateQueries({ queryKey: ["wishes", "public"] });
+    await qc.invalidateQueries({ queryKey: ["public-profile"] });
     await qc.invalidateQueries({ queryKey: ["impact"] });
   }
 
@@ -47,6 +49,8 @@ export function Appreciation({ wish }: { wish: Wish }) {
       const { error: ie } = await supabase.from("wish_appreciations").insert({ wish_id: wish.id, author_id: user.id, body: body.trim(), image_url });
       if (ie) throw ie;
       await qc.invalidateQueries({ queryKey: ["wish", wish.id, "appreciation"] });
+      await qc.invalidateQueries({ queryKey: ["wishes", "public"] });
+      await qc.invalidateQueries({ queryKey: ["public-profile"] });
       await qc.invalidateQueries({ queryKey: ["impact"] });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
@@ -92,7 +96,7 @@ export function Appreciation({ wish }: { wish: Wish }) {
     <form onSubmit={submit} className="mt-10 card-frame p-5">
       <span className="pill-accent">Wish granted</span>
       <h2 className="mt-3 font-display text-xl">Say thank you</h2>
-      <p className="mt-1 text-sm text-mute">Your note appears on the Impact Wall so givers can see their help landed.</p>
+      <p className="mt-1 text-sm text-mute">Your note appears on your granted wish cards, shared story cards and the Impact Wall, so givers can see their help landed.</p>
       <textarea value={body} onChange={(e) => setBody(e.target.value)} maxLength={2000} rows={4} placeholder="Tell your givers what their help made possible." className="mt-4 w-full rounded-xl border border-line bg-card px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-primary" />
       <label className="mt-3 block text-sm font-semibold">Photo (optional)
         <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="mt-2 block w-full text-sm" />
