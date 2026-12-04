@@ -382,18 +382,20 @@
 
 .wishr-shell { background: transparent; position: relative; isolation: isolate; }
 .seasonal-background { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
-.seasonal-corner { position: absolute; width: 240px; opacity: .38; }
-.seasonal-corner--left { top: 0; left: -25px; }
-.seasonal-corner--right { bottom: 0; right: -25px; transform: rotate(180deg); }
+.seasonal-corner { position: absolute; width: 320px; opacity: .65; }
+.seasonal-corner--left { top: 0; left: -30px; }
+.seasonal-corner--right { bottom: 0; right: -30px; transform: rotate(180deg); }
 .seasonal-corner svg { display: block; width: 100%; height: auto; }
 .season-pine { color: var(--season-pine); }
 .season-ribbon { color: var(--season-ribbon); }
 .season-gold { color: var(--season-gold); }
 @media (max-width: 767px) {
-  .seasonal-corner { width: 155px; opacity: .18; }
-  .seasonal-corner--left { left: -60px; top: 95px; }
-  .seasonal-corner--right { right: -70px; bottom: 110px; }
+  .seasonal-corner { width: 210px; opacity: .5; }
+  .seasonal-corner--left { left: -58px; top: 65px; }
+  .seasonal-corner--right { right: -60px; bottom: 90px; }
 }
+.support-invitation { position: fixed; z-index: 45; bottom: calc(108px + env(safe-area-inset-bottom, 0px)); right: max(16px, calc((100vw - 430px) / 2 + 16px)); width: min(350px, calc(100vw - 32px)); border-radius: var(--radius); box-shadow: var(--shadow-dock); }
+@media (min-width: 768px) { .support-invitation { right: 24px; bottom: 24px; } }
 .scroll-reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s cubic-bezier(.22,1,.36,1); }
 .scroll-reveal.is-visible { opacity: 1; transform: none; }
 .desktop-nav a { position: relative; padding-block: 6px; }

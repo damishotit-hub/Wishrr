@@ -9,6 +9,7 @@ import { CommunityPulse } from "@/lib/community";
 import { MessagesLink } from "./MessagesLink";
 import { NotificationCenter } from "./NotificationCenter";
 import { SeasonalBackground } from "./SeasonalBackground";
+import { SupportInvitation } from "./SupportInvitation";
 import { Compass, Gift, House, MessageCircle, Plus, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -126,6 +127,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </main>
 
       <OnboardingPrompt />
+      <SupportInvitation pathname={pathname} />
 
       <footer className="border-t border-line bg-card/95 pb-28 md:pb-0">
         <div className="mx-auto grid max-w-[430px] gap-8 px-5 py-10 md:max-w-5xl md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">

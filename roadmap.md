@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Make Christmas gifting artwork more visible, especially on phones; larger, stronger token-colored artwork checked at 320/390px and desktop.
+- [x] Offer optional platform support only after scrolling and site activity, with a dismissible invitation and the existing approved bank details; signed-in gates, bank copying, Not now and session dismissal verified at 320/390px and desktop, six tests pass.
+
 - [x] Add subtle December-only Christmas gifts, ornaments, and pine background artwork; verified at 320/390px and desktop without blocking controls or changing the logo.
 
 - [ ] Add email alerts for support/fulfillment, direct messages, giveaway selection, and admin signups (blocked: no owned sender domain configured; do not scaffold or promise sending before setup).
