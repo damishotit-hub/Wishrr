@@ -872,6 +872,10 @@ export type Database = {
           username: string
         }[]
       }
+      can_view_attached_wish_video: {
+        Args: { _path: string; _viewer: string }
+        Returns: boolean
+      }
       can_view_current_avatar: {
         Args: { _path: string; _viewer: string }
         Returns: boolean
