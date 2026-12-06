@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Fix the five critical database/storage scan findings and verify owner, member, and signed-out access.
+- [x] Fix the five critical database/storage scan findings; basic rescan found no issues, and five live owner/member/guest regression tests passed with temporary records/files removed. Previously issued signed links retain their original expiry; this change restricts new reads and signing, not existing bearer links.
 
 - [x] Make wish cards more decorative and surface the wisher's thank-you note on granted cards and downloadable story artwork; verified signed-in on desktop/mobile with a temporary granted wish, PNG download checked, and test data removed.
 
