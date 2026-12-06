@@ -872,6 +872,10 @@ export type Database = {
           username: string
         }[]
       }
+      can_view_current_avatar: {
+        Args: { _path: string; _viewer: string }
+        Returns: boolean
+      }
       confirm_wish_transfer: {
         Args: { _contribution_id: string }
         Returns: boolean
@@ -973,6 +977,7 @@ export type Database = {
         }[]
       }
       start_conversation: { Args: { _other: string }; Returns: string }
+      wish_image_object_path: { Args: { _reference: string }; Returns: string }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
