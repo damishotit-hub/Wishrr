@@ -13,6 +13,7 @@ import { Star, BadgeCheck, Download, LoaderCircle } from "lucide-react";
 import { FeaturedBadge } from "@/components/wishr/FeaturedBadge";
 import { UrgencyBadge } from "@/components/wishr/UrgencyBadge";
 import { VerifiedBadge } from "@/components/wishr/VerifiedBadge";
+import { downloadUserWorkbook } from "@/lib/user-export";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -258,10 +259,8 @@ function Users() {
       setError("Couldn't prepare the user export. Check your admin access and try again.");
     } finally { setExporting(false); }
   }
-  async function downloadExport() {
+  function downloadExport() {
     if (!exportFile) return;
-    // Module is already loaded during preparation; avoid awaiting during the download gesture.
-    const { downloadUserWorkbook } = await import("@/lib/user-export");
     downloadUserWorkbook(exportFile.blob, exportFile.filename);
   }
   const [busy, setBusy] = useState<string | null>(null);
