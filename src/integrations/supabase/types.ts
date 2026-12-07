@@ -807,6 +807,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_export_users: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_find_user: { Args: { _email: string }; Returns: string }
       admin_recent_users: {
         Args: { _limit?: number }

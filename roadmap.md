@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Add an admin-only, complete member Excel export including email, location, join date and contextual badges; verify privacy, downloaded workbook and readable desktop/mobile spacing.
+
 - [x] Fix the five critical database/storage scan findings; basic rescan found no issues, and five live owner/member/guest regression tests passed with temporary records/files removed. Previously issued signed links retain their original expiry; this change restricts new reads and signing, not existing bearer links.
 
 - [x] Make wish cards more decorative and surface the wisher's thank-you note on granted cards and downloadable story artwork; verified signed-in on desktop/mobile with a temporary granted wish, PNG download checked, and test data removed.

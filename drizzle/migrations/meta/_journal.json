@@ -169,6 +169,13 @@
       "when": 1796594576049,
       "tag": "0023_separate_guest_giveaway_media_and_scoped_video_access",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796631385938,
+      "tag": "0024_admin_complete_member_export",
+      "breakpoints": true
     }
   ]
 }

@@ -9,7 +9,7 @@ import { myRolesQuery } from "@/lib/queries";
 import { naira, timeAgo, STATUS_LABELS } from "@/lib/format";
 import { SharedDeviceReview } from "@/components/wishr/SharedDeviceReview";
 import { Button } from "@/components/ui/button";
-import { Star, BadgeCheck } from "lucide-react";
+import { Star, BadgeCheck, Download, LoaderCircle } from "lucide-react";
 import { FeaturedBadge } from "@/components/wishr/FeaturedBadge";
 import { UrgencyBadge } from "@/components/wishr/UrgencyBadge";
 import { VerifiedBadge } from "@/components/wishr/VerifiedBadge";
@@ -242,6 +242,28 @@ function Giveaways() {
 
 function Users() {
   const qc = useQueryClient();
+  const [exporting, setExporting] = useState(false);
+  const [exportFile, setExportFile] = useState<{ blob: Blob; filename: string } | null>(null);
+  async function exportUsers() {
+    setExporting(true); setError(null); setExportFile(null);
+    try {
+      const { data, error: exportError } = await supabase.rpc("admin_export_users");
+      if (exportError) throw exportError;
+      const { exportMembersSchema, createUserWorkbook } = await import("@/lib/user-export");
+      const members = exportMembersSchema.parse(data);
+      const workbook = await createUserWorkbook(members);
+      const buffer = await workbook.xlsx.writeBuffer();
+      setExportFile({ blob: new Blob([new Uint8Array(buffer)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), filename: `wishr-users-${new Date().toISOString().slice(0, 10)}.xlsx` });
+    } catch {
+      setError("Couldn't prepare the user export. Check your admin access and try again.");
+    } finally { setExporting(false); }
+  }
+  async function downloadExport() {
+    if (!exportFile) return;
+    // Module is already loaded during preparation; avoid awaiting during the download gesture.
+    const { downloadUserWorkbook } = await import("@/lib/user-export");
+    downloadUserWorkbook(exportFile.blob, exportFile.filename);
+  }
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const users = useQuery({
@@ -260,21 +282,24 @@ function Users() {
     await qc.invalidateQueries();
     setBusy(null);
   }
-  if (!users.data?.length) return <p className="text-sm text-mute">{users.isPending ? "Loading..." : "No members yet."}</p>;
   return (
-    <div>
-      <p className="mb-3 text-sm text-mute">Newest registrations first. Verify only members you have reviewed. Roles are managed in the Team tab.</p>
+    <div className="space-y-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1"><h2 className="font-display text-xl">Members</h2><p className="text-sm leading-relaxed text-mute">Newest registrations first. Verify only members you have reviewed. Roles are managed in the Team tab.</p></div>
+        <Button className="shrink-0 self-start sm:self-center" disabled={exporting} onClick={() => void (exportFile ? downloadExport() : exportUsers())}>{exporting ? <LoaderCircle className="size-4 animate-spin" /> : <Download className="size-4" />}{exporting ? "Preparing Excel…" : exportFile ? "Download Excel" : "Export users"}</Button>
+      </div>
+      {exportFile ? <p role="status" className="text-sm text-mute">Excel file ready. Includes all members and their email addresses.</p> : null}
       {error ? <p role="alert" className="mb-3 text-sm text-destructive">{error}</p> : null}
-      <ul className="divide-y-2 divide-ink card-frame">
+      {users.isError ? <p role="alert" className="text-sm text-destructive">Couldn't load members. Please try again.</p> : !users.data?.length ? <p className="text-sm text-mute">{users.isPending ? "Loading..." : "No members yet."}</p> : <ul className="divide-y divide-line card-frame">
         {users.data.map((u) => (
-          <li key={u.id} className="p-4">
+          <li key={u.id} className="space-y-2 p-5 sm:p-6">
             <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">{u.display_name ?? "Unnamed"}{u.username ? <span className="font-normal text-primary">@{u.username}</span> : null}<VerifiedBadge verified={u.is_verified} /></p>
-            <p className="truncate text-xs text-mute">{u.email}{u.location ? ` · ${u.location}` : ""}</p>
+            <p className="break-words text-sm leading-relaxed text-mute">{u.email}{u.location ? ` · ${u.location}` : ""}</p>
             <p className="text-[11px] text-mute">Joined {timeAgo(u.created_at)}{u.last_sign_in_at ? ` · Last sign-in ${timeAgo(u.last_sign_in_at)}` : ""}</p>
             <Button size="sm" variant="outline" className="mt-2" disabled={busy !== null || (!u.email_confirmed && !u.is_verified)} onClick={() => void verify(u.id,!u.is_verified)}><BadgeCheck className="size-3.5" />{u.is_verified ? "Remove verification" : u.email_confirmed ? "Verify member" : "Email confirmation pending"}</Button>
           </li>
         ))}
-      </ul>
+      </ul>}
     </div>
   );
 }
