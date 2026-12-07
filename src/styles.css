@@ -62,6 +62,9 @@
   --radius: 0.75rem;
   --font-display-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-body-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --space-section: 3.5rem;
+  --space-grid: 1.5rem;
+  --line-body: 1.7;
 
   --background: oklch(0.975 0.012 85);
   --foreground: oklch(0.22 0.008 270);
@@ -146,6 +149,7 @@
     background-color: var(--color-background);
         color: var(--color-foreground);
     font-family: var(--font-body-family);
+    line-height: var(--line-body);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -154,12 +158,12 @@
   h3 {
     font-family: var(--font-display-family);
     font-weight: 700;
-    letter-spacing: -0.025em;
+    letter-spacing: 0;
   }
 
   h1 {
-    line-height: 1.05;
-    letter-spacing: -0.035em;
+    line-height: 1.2;
+    letter-spacing: 0;
   }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
   ::selection { background: var(--accent); color: var(--accent-foreground); }
@@ -169,7 +173,7 @@
 /* Small uppercase eyebrow label */
 @utility eyebrow {
   font-family: var(--font-display-family);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0;
   text-transform: uppercase;
@@ -404,6 +408,31 @@
 .wishr-main :is(input, textarea, select) { transition: border-color .2s ease, box-shadow .2s ease; }
 .wishr-main :is(input, textarea, select):focus { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 12%, transparent); }
 .wishr-main { padding-bottom: calc(8rem + env(safe-area-inset-bottom, 0px)); }
+/* Shared reading rhythm, without changing compact navigation or financial controls. */
+.wishr-main :where(h1, h2, h3) { letter-spacing: 0; text-wrap: pretty; overflow-wrap: anywhere; }
+.wishr-main :where(h2, h3) { line-height: 1.35; }
+.wishr-main :where(p) { line-height: var(--line-body); text-wrap: pretty; overflow-wrap: anywhere; }
+.wishr-main :where(p.text-sm) { font-size: .9375rem; }
+.wishr-main :where(p.text-xs, p.text-\[11px\]) { font-size: .8125rem; }
+.wishr-main > :where(section, article):first-child { padding-top: 2.5rem; }
+.wishr-main > :where(section) + :where(section) { margin-top: var(--space-section); }
+.wishr-main > section > :where(.grid) { gap: var(--space-grid); }
+.wishr-main :where(input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select) { font-size: 1rem; line-height: 1.5; }
+.wishr-main :where(form) > :where(label) > :where(span:first-child) { margin-bottom: .5rem; font-size: .875rem; color: var(--foreground); }
+.wishr-main :where(form) > :where(fieldset) > :where(legend) { margin-bottom: .75rem; }
+.wishr-main :where(form) > :where(fieldset) > :where(label) + :where(label) { margin-top: 1.25rem; }
+.wishr-main :where(.flex.items-end.justify-between) { flex-wrap: wrap; align-items: center; }
+.wishr-main :where(.flex.items-end.justify-between) > :where(a) { flex-shrink: 0; }
+@media (max-width: 359px) {
+  .wishr-shell > header { padding-inline: 1rem; }
+  .wishr-shell > header > .flex { gap: .5rem; }
+  .wishr-shell > header > .flex > a img { width: 96px; height: auto; }
+  .wishr-shell > header > .flex > div { gap: .25rem; }
+}
+@media (min-width: 768px) {
+  :root { --space-section: 4.5rem; }
+  .wishr-main > :where(section, article):first-child { padding-top: 3.5rem; }
+}
 .mobile-dock {
   bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   width: min(390px, calc(100% - 28px));

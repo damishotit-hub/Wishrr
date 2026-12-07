@@ -39,14 +39,14 @@ export function WishCard({ wish, index = 0 }: { wish: Wish; index?: number }) {
         </figure>
       ) : null}
 
-      <div className="relative p-5">
+      <div className="relative p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="pill">{wishCategoryLabel(wish)}</span>
             <UrgencyBadge urgency={wish.urgency} />
             <FeaturedBadge featured={wish.is_featured} />
           </div>
-          <span className="flex min-w-0 items-center gap-1 text-[11px] font-medium text-mute">
+          <span className="flex min-w-0 items-center gap-2 text-xs font-medium text-mute">
             {wish.is_anonymous ? (
               <span className="size-4 rounded-full bg-primary" />
             ) : (
@@ -62,7 +62,7 @@ export function WishCard({ wish, index = 0 }: { wish: Wish; index?: number }) {
           </span>
         </div>
 
-        <h3 className="mt-3 font-display text-lg leading-snug">
+        <h3 className="mt-4 font-display text-xl leading-snug">
           <Link to="/wish/$id" params={{ id: wish.id }} className="transition-colors hover:text-primary">
             {wish.title}
           </Link>
@@ -83,7 +83,7 @@ export function WishCard({ wish, index = 0 }: { wish: Wish; index?: number }) {
         </div>
         <WishVideoPlayer path={wish.video_path} />
 
-        <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
           <span className="text-xs font-medium text-mute">
             {fulfilled ? "Fulfilled" : `${naira(remaining)} to go`}
             {left ? ` · ${left}` : ` · ${timeAgo(wish.created_at)}`}

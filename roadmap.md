@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Refine app-wide typography, spacing and hierarchy across navigation, page sections, cards, forms and reading pages; signed-in home, Explore, new wish, inbox, dashboard, privacy and giveaways verified at 320/390/768/1280px with no horizontal overflow or page errors; real wish detail and search open/Escape verified. Branding and business flows unchanged.
+
 - [x] Add an admin-only complete member Excel export including email, location, join date and contextual badges; real workbook downloaded with every email populated, nine tests pass including 1,105-member completeness, desktop/390px spacing checked, and direct moderator/member/guest export calls rejected. Temporary access roles removed.
 
 - [x] Fix the five critical database/storage scan findings; basic rescan found no issues, and five live owner/member/guest regression tests passed with temporary records/files removed. Previously issued signed links retain their original expiry; this change restricts new reads and signing, not existing bearer links.

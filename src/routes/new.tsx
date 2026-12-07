@@ -214,7 +214,7 @@ function NewWish() {
           Be specific and honest. People give to wishes they can picture.
         </p>
 
-        <form onSubmit={submit} className="mt-6 space-y-4 card-frame p-5 border border-line">
+        <form onSubmit={submit} className="mt-8 space-y-6 border-t border-line pt-8">
           <label className="block">
             <span className="mb-1.5 block text-xs font-semibold text-mute">Wish title</span>
             <input
@@ -251,7 +251,7 @@ function NewWish() {
             />
           </label>
 
-          <div className="card-flat p-4">
+          <div className="border-y border-line py-6">
             <span className="eyebrow">Photo (optional)</span>
             <p className="mt-1 text-xs text-mute">
               A clear picture of what you need. Max 10MB.
@@ -319,7 +319,7 @@ function NewWish() {
 
           <WishVideoInput value={video} onChange={setVideo} disabled={busy} onBusyChange={setVideoBusy} />
 
-          <fieldset className="space-y-3 border-t-2 border-line pt-4">
+          <fieldset className="space-y-5 border-t border-line pt-6">
             <legend className="font-display text-lg font-bold">Where should givers transfer funds?</legend>
             <p className="text-xs text-mute">Only signed-in givers see these details when they choose to give. Wishr does not collect the money.</p>
             <label className="block"><span className="mb-1 block text-xs font-semibold">Bank name</span><input required maxLength={100} autoComplete="organization" value={bankName} onChange={(e) => setBankName(e.target.value)} className={inputClass} /></label>
@@ -395,7 +395,7 @@ function NewWish() {
                       className="sr-only"
                     />
                     <span className="block text-xs font-bold">{option.label}</span>
-                    <span className={`mt-1 block text-[10px] leading-tight ${selected ? "text-primary-foreground/75" : "text-mute"}`}>
+                    <span className={`mt-1 block text-xs leading-relaxed ${selected ? "text-primary-foreground/75" : "text-mute"}`}>
                       {option.description}
                     </span>
                   </label>

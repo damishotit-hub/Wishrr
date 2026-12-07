@@ -48,7 +48,7 @@ function Home() {
         <p className="reveal text-xs font-semibold text-mute uppercase">
           Ask for help. Give when you can.
         </p>
-        <h1 style={{ animationDelay: "80ms" }} className="reveal mt-3 font-display text-[34px] leading-[1.1] text-ink md:text-[56px]">
+        <h1 style={{ animationDelay: "80ms" }} className="reveal mt-3 font-display text-[34px] leading-[1.2] text-ink md:text-[56px]">
           Make a wish.
           <br />
           Someone might make it happen.
@@ -96,7 +96,7 @@ function Home() {
           </Link>
         </div>
 
-        <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {isPending ? (
             <>
               <WishCardSkeleton />
@@ -140,7 +140,7 @@ function Home() {
           </div>
           <Link to="/impact" className="text-sm font-semibold text-primary">See all</Link>
         </div>
-        <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {impact.isPending ? <><WishCardSkeleton /><WishCardSkeleton /><WishCardSkeleton /></> : impact.data?.length ? impact.data.map((w) => <ImpactCard key={w.id} wish={w} />) : (
             <div className="md:col-span-2 lg:col-span-3"><EmptyState title="No granted wishes yet" description="When a wish comes true, its thank-you story appears here." /></div>
           )}
@@ -161,7 +161,7 @@ function Home() {
           </Link>
         </div>
 
-        <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {giveaways.isPending ? (
             <>
               <GiveawayCardSkeleton />

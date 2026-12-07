@@ -17,7 +17,7 @@ export function MessagesLink({ variant = "header" }: { variant?: "header" | "doc
           <MessageCircle aria-hidden="true" className="!size-5" strokeWidth={active ? 2.4 : 1.8} />
           {unread && variant === "dock" ? <span className="absolute -right-0.5 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-[9px] font-bold text-primary-foreground">{unread > 9 ? "9+" : unread}</span> : null}
         </span>
-        <span className={variant === "dock" ? "text-[9px] font-semibold leading-3" : "hidden font-semibold sm:inline"}>Messages</span>
+        <span className={variant === "dock" ? "text-[10px] font-semibold leading-4" : "hidden font-semibold sm:inline"}>Messages</span>
         {unread && variant === "header" ? <span className="grid h-5 min-w-5 place-items-center rounded-full bg-primary-foreground px-1 text-[10px] font-bold text-primary">{unread > 9 ? "9+" : unread}</span> : null}
       </Link>
     </Button>

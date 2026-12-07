@@ -10,15 +10,15 @@ export function InfoPage({ eyebrow, title, intro, sections, children }: {
 }) {
   return (
     <AppShell>
-      <article className="reveal mx-auto max-w-3xl pt-8">
+      <article className="reveal mx-auto max-w-2xl pt-8">
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="mt-2 font-display text-3xl md:text-4xl">{title}</h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-mute">{intro}</p>
-        <div className="mt-8 space-y-4">
+        <p className="mt-5 text-base leading-relaxed text-mute">{intro}</p>
+        <div className="mt-10 space-y-8">
           {sections.map((s) => (
-            <section key={s.heading} className="card-frame p-5">
-              <h2 className="font-display text-lg">{s.heading}</h2>
-              <div className="mt-2 space-y-2 text-sm leading-relaxed text-ink/90">{s.body}</div>
+            <section key={s.heading} className="border-t border-line pt-6">
+              <h2 className="font-display text-xl">{s.heading}</h2>
+              <div className="mt-3 space-y-4 text-base leading-relaxed text-ink/90">{s.body}</div>
             </section>
           ))}
         </div>

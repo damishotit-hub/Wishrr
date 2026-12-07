@@ -32,3 +32,4 @@
 - Seasonal decoration is a noninteractive, theme-token SVG layer hydrated in December only, so it never changes layout, blocks controls, or persists Christmas styling year-round.
 - AppShell hosts a dismissible support invitation gated by both scrolling and interaction, with session-scoped engagement and no automatic dialog; exclude private/task pages and defer behind open dialogs so donations never interrupt core workflows.
 - Wish updates and images follow parent visibility and exact owner-folder attachments; separate guest image policies query only published giveaways to avoid private-wish permission errors.
+- Shared reading rhythm belongs in global spacing/line-height tokens and AppShell; keep compact navigation distinct and scope form typography to avoid resizing binary controls.
