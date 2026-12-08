@@ -10,6 +10,7 @@ import { MessagesLink } from "./MessagesLink";
 import { NotificationCenter } from "./NotificationCenter";
 import { SeasonalBackground } from "./SeasonalBackground";
 import { SupportInvitation } from "./SupportInvitation";
+import { ThemeToggle } from "./ThemeToggle";
 import { Compass, Gift, House, MessageCircle, Plus, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -85,6 +86,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-3">
+            <ThemeToggle />
             {user ? <MemberSearch variant="bold" /> : null}
             {loading ? (
               <span className="size-8 animate-pulse rounded-full bg-warm" />

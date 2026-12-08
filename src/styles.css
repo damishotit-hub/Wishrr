@@ -59,6 +59,7 @@
 }
 
 :root {
+  color-scheme: light;
   --radius: 0.75rem;
   --font-display-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-body-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -108,27 +109,28 @@
 }
 
 .dark {
-  --background: oklch(0.19 0.008 260);
+  color-scheme: dark;
+  --background: oklch(0.18 0.008 260);
   --foreground: oklch(0.95 0.004 260);
-  --card: oklch(0.245 0.01 260);
+  --card: oklch(0.225 0.01 260);
   --card-foreground: oklch(0.95 0.004 260);
-  --popover: oklch(0.245 0.01 260);
+  --popover: oklch(0.225 0.01 260);
   --popover-foreground: oklch(0.95 0.004 260);
   --primary: oklch(0.92 0.009 260);
   --primary-foreground: oklch(0.22 0.012 260);
-  --secondary: oklch(0.31 0.012 260);
+  --secondary: oklch(0.285 0.012 260);
   --secondary-foreground: oklch(0.95 0.004 260);
-  --muted: oklch(0.28 0.009 260);
-  --muted-foreground: oklch(0.75 0.013 260);
-  --accent: oklch(0.32 0.04 250);
-  --accent-foreground: oklch(0.88 0.045 250);
-  --warm: oklch(0.32 0.01 260);
-  --success: oklch(0.74 0.1 250);
-  --destructive: oklch(0.62 0.18 28);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.39 0.012 260);
-  --input: oklch(0.46 0.012 260);
-  --ring: oklch(0.74 0.1 250);
+  --muted: oklch(0.26 0.009 260);
+  --muted-foreground: oklch(0.76 0.013 260);
+  --accent: oklch(0.31 0.035 250);
+  --accent-foreground: oklch(0.9 0.04 250);
+  --warm: oklch(0.275 0.012 80);
+  --success: oklch(0.78 0.09 250);
+  --destructive: oklch(0.67 0.17 28);
+  --destructive-foreground: oklch(0.98 0.002 260);
+  --border: oklch(0.35 0.012 260);
+  --input: oklch(0.43 0.012 260);
+  --ring: oklch(0.78 0.09 250);
   --hard: oklch(0.12 0.005 260);
   --season-pine: oklch(0.69 0.06 160);
   --season-ribbon: oklch(0.72 0.10 20);
@@ -147,10 +149,11 @@
 
   body {
     background-color: var(--color-background);
-        color: var(--color-foreground);
+    color: var(--color-foreground);
     font-family: var(--font-body-family);
     line-height: var(--line-body);
     -webkit-font-smoothing: antialiased;
+    transition: background-color .25s ease, color .25s ease;
   }
 
   h1,
@@ -426,7 +429,7 @@
 @media (max-width: 359px) {
   .wishr-shell > header { padding-inline: 1rem; }
   .wishr-shell > header > .flex { gap: .5rem; }
-  .wishr-shell > header > .flex > a img { width: 96px; height: auto; }
+  .wishr-shell > header > .flex > a img { width: 84px; height: auto; }
   .wishr-shell > header > .flex > div { gap: .25rem; }
 }
 @media (min-width: 768px) {
@@ -463,6 +466,21 @@
   box-shadow: 0 3px 8px color-mix(in oklch, var(--primary) 25%, transparent);
 }
 .dock-item:active .dock-icon, .dock-item:active .dock-create { transform: scale(.92); }
+.theme-toggle {
+  position: relative;
+  overflow: hidden;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.theme-toggle:active { transform: scale(.94); }
+.theme-toggle__sun,
+.theme-toggle__moon {
+  position: absolute;
+  transition: opacity .25s ease, transform .35s cubic-bezier(.22,1,.36,1);
+}
+.theme-toggle__sun { opacity: 0; transform: translateY(12px) rotate(70deg) scale(.7); }
+.theme-toggle__moon { opacity: 1; transform: none; }
+.dark .theme-toggle__sun { opacity: 1; transform: none; }
+.dark .theme-toggle__moon { opacity: 0; transform: translateY(-12px) rotate(-70deg) scale(.7); }
 .share-surface {
   background: linear-gradient(120deg, var(--muted), var(--card) 70%);
   border-top: 1px solid var(--border-soft);
